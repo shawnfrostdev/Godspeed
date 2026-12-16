@@ -77,7 +77,7 @@ The script:
 
 - sets the version in `CSXS/manifest.xml`
 - commits and tags the release (`v0.2.0-beta` during the beta)
-- pushes, and publishes a GitHub pre-release with `Godspeed-0.2.0.zip` attached
+- pushes, and publishes a GitHub release named "Godspeed 0.2.0 Beta" with `Godspeed-0.2.0.zip` attached
 
 Installed panels see the new release the next time they open. To publish stable releases after the beta, set `CHANNEL=""` in [scripts/release.sh](scripts/release.sh).
 

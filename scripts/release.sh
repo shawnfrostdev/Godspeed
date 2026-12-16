@@ -6,8 +6,9 @@
 # Sets the version in CSXS/manifest.xml, commits and tags it, pushes, and
 # creates a GitHub release with Godspeed-<version>.zip attached.
 #
-# While CHANNEL is "beta", tags are v<version>-beta and releases are marked
-# as pre-releases. Set CHANNEL="" for stable releases.
+# While CHANNEL is "beta", tags are v<version>-beta and titles end in
+# "Beta". They are still normal releases, not pre-releases, so GitHub shows
+# the newest one as Latest. Set CHANNEL="" for stable releases.
 set -e
 
 OWNER="shawnfrostdev"
@@ -39,11 +40,9 @@ fi
 if [ -n "$CHANNEL" ]; then
     TAG="v$VERSION-$CHANNEL"
     TITLE="Godspeed $VERSION Beta"
-    PRERELEASE="--prerelease"
 else
     TAG="v$VERSION"
     TITLE="Godspeed $VERSION"
-    PRERELEASE=""
 fi
 
 if git rev-parse "$TAG" >/dev/null 2>&1; then
@@ -65,5 +64,5 @@ git push -q origin HEAD "$TAG"
 ZIP="$(mktemp -d)/Godspeed-$VERSION.zip"
 git archive --format=zip --prefix=Godspeed/ -o "$ZIP" "$TAG"
 
-gh release create "$TAG" "$ZIP" --repo "$REPO" --title "$TITLE" --notes "$NOTES" $PRERELEASE
+gh release create "$TAG" "$ZIP" --repo "$REPO" --title "$TITLE" --notes "$NOTES" --latest
 echo "Released $TITLE"
