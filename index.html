@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Godspeed</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Top Section: Anchor Grid & Layer Grid Side-by-Side -->
+        <div class="top-row">
+            <!-- Left: 9-Point Anchor Point Grid -->
+            <div class="anchor-grid">
+                <button class="anchor-btn" id="btn-ap-tl" title="Top Left">
+                    <svg viewBox="0 0 20 20">
+                        <circle cx="3.5" cy="3.5" r="2.5" class="ap-point"/>
+                    </svg>
+                </button>
+                <button class="anchor-btn" id="btn-ap-tc" title="Top Center">
+                    <svg viewBox="0 0 20 20">
+                        <circle cx="10" cy="3.5" r="2.5" class="ap-point"/>
+                    </svg>
+                </button>
+                <button class="anchor-btn" id="btn-ap-tr" title="Top Right">
+                    <svg viewBox="0 0 20 20">
+                        <circle cx="16.5" cy="3.5" r="2.5" class="ap-point"/>
+                    </svg>
+                </button>
+                <button class="anchor-btn" id="btn-ap-ml" title="Middle Left">
+                    <svg viewBox="0 0 20 20">
+                        <circle cx="3.5" cy="10" r="2.5" class="ap-point"/>
+                    </svg>
+                </button>
+                <button class="anchor-btn" id="btn-ap-c" title="Center">
+                    <svg viewBox="0 0 20 20">
+                        <circle cx="10" cy="10" r="2.5" class="ap-point"/>
+                    </svg>
+                </button>
+                <button class="anchor-btn" id="btn-ap-mr" title="Middle Right">
+                    <svg viewBox="0 0 20 20">
+                        <circle cx="16.5" cy="10" r="2.5" class="ap-point"/>
+                    </svg>
+                </button>
+                <button class="anchor-btn" id="btn-ap-bl" title="Bottom Left">
+                    <svg viewBox="0 0 20 20">
+                        <circle cx="3.5" cy="16.5" r="2.5" class="ap-point"/>
+                    </svg>
+                </button>
+                <button class="anchor-btn" id="btn-ap-bc" title="Bottom Center">
+                    <svg viewBox="0 0 20 20">
+                        <circle cx="10" cy="16.5" r="2.5" class="ap-point"/>
+                    </svg>
+                </button>
+                <button class="anchor-btn" id="btn-ap-br" title="Bottom Right">
+                    <svg viewBox="0 0 20 20">
+                        <circle cx="16.5" cy="16.5" r="2.5" class="ap-point"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Right: Layer Creation Grid -->
+            <div class="layer-grid">
+                <button class="layer-btn" id="btn-null" title="Create Null Object">
+                    <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zM8 7h2v2H8zm6 0h2v2h-2zm-6 8h2v2H8zm6 0h2v2h-2z"/></svg>
+                    <span>Null</span>
+                </button>
+                <button class="layer-btn" id="btn-adjustment" title="Create Adjustment Layer">
+                    <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm0-14v12c3.31 0 6-2.69 6-6s-2.69-6-6-6z"/></svg>
+                    <span>Adjustment</span>
+                </button>
+                <button class="layer-btn" id="btn-solid" title="Create Solid Layer (White + Fill Effect)">
+                    <svg viewBox="0 0 24 24"><path d="M3 3h18v18H3V3z"/></svg>
+                    <span>Solid</span>
+                </button>
+                <button class="layer-btn" id="btn-shape" title="Create Shape Layer">
+                    <svg viewBox="0 0 24 24"><path d="M12 4l-9 16h18L12 4z"/></svg>
+                    <span>Shape</span>
+                </button>
+                <button class="layer-btn" id="btn-text" title="Create Text Layer">
+                    <svg viewBox="0 0 24 24"><path d="M5 4v3h5.5v12h3V7H19V4H5z"/></svg>
+                    <span>Text</span>
+                </button>
+                <button class="layer-btn" id="btn-camera" title="Create Camera Layer">
+                    <svg viewBox="0 0 24 24"><path d="M9.4 4l-.6 2H5c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-3.8l-.6-2H9.4zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+                    <span>Camera</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Middle Row: Organize Button & Connected Tab Toggle Bar -->
+        <div class="middle-row">
+            <button class="organize-btn" id="btn-organize" title="Organize Project Panel Folders">Organize</button>
+            <div class="tab-toggle-bar">
+                <button class="tab-toggle-btn active" data-tab="ops-tab-1" id="tab-btn-1" title="Home">
+                    <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+                </button>
+                <button class="tab-toggle-btn" data-tab="ops-tab-2" id="tab-btn-2" title="Tools">
+                    <svg viewBox="0 0 24 24"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z"/></svg>
+                </button>
+                <button class="tab-toggle-btn" data-tab="ops-tab-3" id="tab-btn-3" title="Background">
+                    <svg viewBox="0 0 24 24"><path d="M3 3h18v18H3V3zm4 3a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm5 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm5 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zM7 11a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm5 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm5 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zM7 16a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm5 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm5 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z" fill-rule="evenodd"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Connected Operational Area Container -->
+        <div class="operational-area">
+            <div class="tab-content active" id="ops-tab-1">
+                <div class="ops-toolbar">
+                    <button class="ops-btn" id="btn-explode-text" title="Explode selected text layer into words preserving visual position">
+                        <svg viewBox="0 0 24 24"><path d="M4 9h2V5h4V3H4v6zm0 12h6v-2H6v-4H4v6zm14-2h-4v2h6v-6h-2v4zm0-16h-4v2h4v4h2V3h-2zM7.5 13.5h2v-3h1.5v-1.5h-5v1.5H7.5v3zm5 0h1.5v-4.5h-1.5v4.5zm3.5 0h1.5v-1.5H19v-1.5h-1.5V9H16v4.5z"/></svg>
+                        <span>Explode Text</span>
+                    </button>
+                </div>
+            </div>
+            <div class="tab-content" id="ops-tab-2">
+                <div class="ops-empty-state">Operational Area - Tab 2</div>
+            </div>
+            <div class="tab-content" id="ops-tab-3">
+                <div class="ops-toolbar">
+                    <button class="ops-btn" id="btn-fractal-dots" title="Create a Fractal Dots background above the selected layers">
+                        <svg viewBox="0 0 24 24"><path d="M6 4a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm6 1a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm6-2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM5 11a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm7-2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm6 2a1 1 0 1 0 0 2 1 1 0 0 0 0-2zM6 16a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm6 2a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm6-2a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg>
+                        <span>Fractal Dots</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pinned Bottom Bar: Alignment, S/C Toggle, Separator, and Fit Buttons -->
+        <div class="bottom-bar-container">
+            <div class="bottom-row">
+                <!-- Align Left -->
+                <button class="tool-btn" id="btn-align-left" title="Align Left">
+                    <svg viewBox="0 0 24 24"><path d="M4 4h2v16H4V4zm4 4h12v3H8V8zm0 5h8v3H8v-3z"/></svg>
+                </button>
+                <!-- Align Horizontal Center -->
+                <button class="tool-btn" id="btn-align-hcenter" title="Align Horizontal Center">
+                    <svg viewBox="0 0 24 24"><path d="M11 3h2v4h4v3h-4v4h6v3h-6v4h-2v-4H5v-3h6v-4H7V7h4V3z"/></svg>
+                </button>
+                <!-- Align Right -->
+                <button class="tool-btn" id="btn-align-right" title="Align Right">
+                    <svg viewBox="0 0 24 24"><path d="M18 4h2v16h-2V4zm-14 4h12v3H4V8zm4 5h8v3H8v-3z"/></svg>
+                </button>
+                <!-- Align Top -->
+                <button class="tool-btn" id="btn-align-top" title="Align Top">
+                    <svg viewBox="0 0 24 24"><path d="M4 4h16v2H4V4zm4 4v12h3V8H8zm5 0v8h3V8h-3z"/></svg>
+                </button>
+                <!-- Align Vertical Center -->
+                <button class="tool-btn" id="btn-align-vcenter" title="Align Vertical Center">
+                    <svg viewBox="0 0 24 24"><path d="M3 11h4V7h3v4h4V5h3v6h4v2h-4v6h-3v-6h-4v4H7v-4H3v-2z"/></svg>
+                </button>
+                <!-- Align Bottom -->
+                <button class="tool-btn" id="btn-align-bottom" title="Align Bottom">
+                    <svg viewBox="0 0 24 24"><path d="M4 18h16v2H4v-2zm4-14v12h3V4H8zm5 4v8h3V8h-3z"/></svg>
+                </button>
+
+                <!-- Selection/Composition Toggle (S/C) -->
+                <button class="tool-btn toggle-btn" id="btn-align-mode" title="Align to Selection (Click to switch to Composition)">
+                    <span id="align-mode-label">S</span>
+                </button>
+
+                <!-- Separation Bar -->
+                <div class="bottom-separator"></div>
+
+                <!-- Fit to Comp Width -->
+                <button class="tool-btn" id="btn-fit-width" title="Fit to Width">
+                    <svg viewBox="0 0 24 24"><path d="M3 5h2v14H3V5zm16 0h2v14h-2V5zM7 11h10v2H7v-2zm1 4l-3-3 3-3v6zm8-6l3 3-3 3V9z"/></svg>
+                </button>
+                <!-- Fit to Comp Height -->
+                <button class="tool-btn" id="btn-fit-height" title="Fit to Height">
+                    <svg viewBox="0 0 24 24"><path d="M5 3h14v2H5V3zm0 16h14v2H5v-2zm6-12v10h2V7h-2zm-4 1l3-3 3 3H7zm6 8l-3 3-3-3h6z"/></svg>
+                </button>
+                <!-- Fit to Comp (Both) -->
+                <button class="tool-btn" id="btn-fit-comp" title="Fit to Comp">
+                    <svg viewBox="0 0 24 24"><path d="M4 4h5v2H6v3H4V4zm16 0h-5v2h3v3h2V4zM4 20h5v-2H6v-3H4v5zm16 0h-5v-2h3v-3h2v5zM9 9h6v6H9V9z"/></svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/CSInterface.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,435 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+:root {
+    --grid-gap: 4px;
+    --grid-height: 86px;
+    --bottom-btn-height: 24px;
+    --panel-bg: #2a2a2a;
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    background-color: #232323;
+    color: #e0e0e0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 11px;
+    padding: var(--grid-gap);
+    overflow: hidden;
+}
+
+body::-webkit-scrollbar {
+    width: 6px;
+}
+
+body::-webkit-scrollbar-track {
+    background: #1c1c1c;
+}
+
+body::-webkit-scrollbar-thumb {
+    background: #444;
+    border-radius: 3px;
+}
+
+body::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+.app-container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    width: 100%;
+    gap: var(--grid-gap);
+}
+
+/* Top Section: Anchor Grid & Layer Grid side-by-side */
+.top-row {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    gap: var(--grid-gap);
+    width: 100%;
+    height: var(--grid-height);
+    flex-shrink: 0;
+}
+
+/* 3x3 Anchor Point Grid on Left with single unified container background */
+.anchor-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 2px;
+    width: var(--grid-height);
+    height: var(--grid-height);
+    background: #323232;
+    border-radius: 4px;
+    padding: 3px;
+    flex-shrink: 0;
+}
+
+.anchor-btn {
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    transition: background 0.12s ease, transform 0.05s ease;
+}
+
+.anchor-btn svg {
+    width: 18px;
+    height: 18px;
+    display: block;
+}
+
+.ap-point {
+    fill: #3b82f6;
+    transition: fill 0.12s ease;
+}
+
+.anchor-btn:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.anchor-btn:hover .ap-point {
+    fill: #60a5fa;
+}
+
+.anchor-btn:active {
+    background: #2563eb;
+    transform: translateY(1px);
+}
+
+.anchor-btn:active .ap-point {
+    fill: #ffffff;
+}
+
+/* Layer Creation Grid on Right (3 columns x 2 rows) */
+.layer-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: var(--grid-gap);
+    flex-grow: 1;
+    height: var(--grid-height);
+}
+
+.layer-btn {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    background: #323232;
+    color: #cfcfcf;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 10px;
+    font-weight: 500;
+    padding: 2px 4px;
+    transition: background 0.12s ease, color 0.12s ease, transform 0.05s ease;
+}
+
+.layer-btn svg {
+    width: 15px;
+    height: 15px;
+    fill: currentColor;
+    opacity: 0.9;
+}
+
+.layer-btn:hover {
+    background: #424242;
+    color: #ffffff;
+}
+
+.layer-btn:active {
+    background: #2563eb;
+    color: #ffffff;
+    transform: translateY(1px);
+}
+
+/* Middle Row: Organize Button & Tab Toggle Bar */
+.middle-row {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-end;
+    gap: var(--grid-gap);
+    width: 100%;
+    height: var(--bottom-btn-height);
+    flex-shrink: 0;
+}
+
+/* Organize Button: same width as anchor group, standard 24px height */
+.organize-btn {
+    width: var(--grid-height);
+    height: var(--bottom-btn-height);
+    background: #323232;
+    color: #cfcfcf;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 10px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 4px;
+    flex-shrink: 0;
+    transition: background 0.12s ease, color 0.12s ease, transform 0.05s ease;
+}
+
+.organize-btn:hover {
+    background: #424242;
+    color: #ffffff;
+}
+
+.organize-btn:active {
+    background: #2563eb;
+    color: #ffffff;
+    transform: translateY(1px);
+}
+
+/* Tab Toggle Bar: holding square icon-only buttons, seamlessly attached to operational-area */
+.tab-toggle-bar {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    height: var(--bottom-btn-height);
+    background: var(--panel-bg);
+    border-radius: 4px 4px 0 0;
+    padding: 2px 4px 0 4px;
+    gap: 3px;
+    box-sizing: border-box;
+}
+
+/* Square icon-only tab button matching tool buttons */
+.tab-toggle-btn {
+    width: 20px;
+    height: 20px;
+    background: transparent;
+    color: #888888;
+    border: none;
+    border-radius: 3px 3px 0 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    box-sizing: border-box;
+    transition: background 0.12s ease, color 0.12s ease;
+}
+
+.tab-toggle-btn svg {
+    width: 13px;
+    height: 13px;
+    fill: currentColor;
+    display: block;
+}
+
+.tab-toggle-btn:hover {
+    color: #e0e0e0;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.tab-toggle-btn.active {
+    color: #3b82f6;
+    background: #383838;
+}
+
+/* Operational Area Container: Full width, seamlessly connected to tab-toggle-bar with 0 gap,
+   maintaining exact 4px gap below organize button */
+.operational-area {
+    width: 100%;
+    flex: 1;
+    min-height: 48px;
+    background: var(--panel-bg);
+    border-radius: 4px 0 4px 4px;
+    padding: 6px;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.tab-content {
+    display: none;
+    height: 100%;
+    width: 100%;
+}
+
+.tab-content.active {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Operational area toolbar & tools */
+.ops-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    align-items: center;
+}
+
+.ops-btn {
+    height: var(--bottom-btn-height);
+    background: #363636;
+    color: #cfcfcf;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 0 8px;
+    font-size: 10px;
+    font-weight: 500;
+    transition: background 0.12s ease, color 0.12s ease, transform 0.05s ease;
+}
+
+.ops-btn svg {
+    width: 13px;
+    height: 13px;
+    fill: currentColor;
+    opacity: 0.9;
+}
+
+.ops-btn:hover {
+    background: #464646;
+    color: #ffffff;
+}
+
+.ops-btn:active {
+    background: #2563eb;
+    color: #ffffff;
+    transform: translateY(1px);
+}
+
+.ops-btn:focus {
+    outline: none;
+}
+
+.ops-empty-state {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    color: #666;
+    font-size: 10px;
+    font-style: italic;
+}
+
+/* Pinned Bottom Bar Container with Background */
+.bottom-bar-container {
+    width: 100%;
+    background: var(--panel-bg);
+    border-radius: 4px;
+    padding: 3px;
+    margin-top: auto;
+    flex-shrink: 0;
+}
+
+.bottom-row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--grid-gap);
+    width: 100%;
+    height: var(--bottom-btn-height);
+}
+
+.tool-btn {
+    flex: 1;
+    min-width: 0;
+    height: var(--bottom-btn-height);
+    background: #363636;
+    color: #cfcfcf;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    transition: background 0.12s ease, color 0.12s ease, transform 0.05s ease;
+}
+
+.tool-btn svg {
+    width: 14px;
+    height: 14px;
+    fill: currentColor;
+    opacity: 0.85;
+}
+
+.tool-btn:hover {
+    background: #464646;
+    color: #ffffff;
+}
+
+.tool-btn:active {
+    background: #2563eb;
+    color: #ffffff;
+    transform: translateY(1px);
+}
+
+/* S/C Toggle Button */
+.toggle-btn {
+    font-size: 11px;
+    font-weight: 700;
+    background: #303030;
+    color: #3b82f6;
+    letter-spacing: 0.5px;
+}
+
+.toggle-btn:hover {
+    background: #424242;
+    color: #60a5fa;
+}
+
+.toggle-btn:active {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+.toggle-btn.mode-comp {
+    color: #10b981;
+}
+
+.toggle-btn.mode-comp:hover {
+    color: #34d399;
+}
+
+/* Vertical separation bar between S/C toggle and fit buttons */
+.bottom-separator {
+    width: 1px;
+    height: 14px;
+    background-color: #484848;
+    flex-shrink: 0;
+    margin: 0 1px;
+}
+
+.layer-btn:focus,
+.anchor-btn:focus,
+.organize-btn:focus,
+.tab-toggle-btn:focus,
+.tool-btn:focus {
+    outline: none;
+}
+
