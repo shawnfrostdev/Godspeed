@@ -1,0 +1,4 @@
+# Keep developer-only files out of release zips
+scripts/ export-ignore
+.gitattributes export-ignore
+.gitignore export-ignore
